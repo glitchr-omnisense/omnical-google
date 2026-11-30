@@ -137,7 +137,7 @@ final class GoogleProvider implements CalendarEventsInterface, FreeBusyInterface
                 'timeZone' => $query->timeZone,
             ]);
             foreach ($data?->list('items') ?? [] as $item) {
-                $event = self::read($item, $query->calendarId, $data?->string('timeZone'));
+                $event = self::read($item, $query->calendarId, $data->string('timeZone'));
                 if (null !== $event && \count($events) < $query->limit) {
                     $events[] = $event;
                 }
